@@ -1,0 +1,16 @@
+{
+  "name": "orderly-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Conector MCP da Orderly: publica no Bluesky, Instagram e LinkedIn e serve a biblioteca de artes.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.171.0"
+  }
+}

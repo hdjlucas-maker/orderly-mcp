@@ -1,0 +1,32 @@
+{
+  // Conector MCP da Orderly
+  "name": "orderly-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+
+  // Biblioteca de artes servida como arquivos estáticos (grátis)
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+
+  // Guarda o token renovado do Instagram e a data da última renovação
+  // Troque o id pelo id do namespace KV criado no painel (passo a passo no README)
+  "kv_namespaces": [
+    { "binding": "KV", "id": "COLE_AQUI_O_ID_DO_KV" }
+  ],
+
+  // Toda segunda às 06h17 (horário de Brasília = 09h17 UTC): renova o token do Instagram
+  "triggers": {
+    "crons": ["17 9 * * 1"]
+  },
+
+  "vars": {
+    "IG_GRAPH_HOST": "graph.instagram.com",
+    "IG_API_VERSION": "v23.0",
+    "BSKY_HANDLE": "devlucas77.bsky.social",
+    "LINKEDIN_TOKEN_CRIADO_EM": ""
+  },
+
+  "observability": { "enabled": true }
+}

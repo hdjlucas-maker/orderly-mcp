@@ -1,0 +1,338 @@
+[
+ {
+  "id": "seg-1",
+  "dia": "segunda",
+  "tema": "escuro",
+  "etiqueta": "PRESENÇA NO GOOGLE",
+  "frase": "Seu concorrente não é melhor. Só aparece primeiro.",
+  "arquivo": "seg-1-escuro.jpg"
+ },
+ {
+  "id": "seg-1",
+  "dia": "segunda",
+  "tema": "claro",
+  "etiqueta": "PRESENÇA NO GOOGLE",
+  "frase": "Seu concorrente não é melhor. Só aparece primeiro.",
+  "arquivo": "seg-1-claro.jpg"
+ },
+ {
+  "id": "seg-2",
+  "dia": "segunda",
+  "tema": "escuro",
+  "etiqueta": "PRESENÇA NO GOOGLE",
+  "frase": "Quem não te acha no Google, compra do outro.",
+  "arquivo": "seg-2-escuro.jpg"
+ },
+ {
+  "id": "seg-2",
+  "dia": "segunda",
+  "tema": "claro",
+  "etiqueta": "PRESENÇA NO GOOGLE",
+  "frase": "Quem não te acha no Google, compra do outro.",
+  "arquivo": "seg-2-claro.jpg"
+ },
+ {
+  "id": "seg-3",
+  "dia": "segunda",
+  "tema": "escuro",
+  "etiqueta": "SITE PROFISSIONAL",
+  "frase": "Sem site, você parece menor do que é.",
+  "arquivo": "seg-3-escuro.jpg"
+ },
+ {
+  "id": "seg-3",
+  "dia": "segunda",
+  "tema": "claro",
+  "etiqueta": "SITE PROFISSIONAL",
+  "frase": "Sem site, você parece menor do que é.",
+  "arquivo": "seg-3-claro.jpg"
+ },
+ {
+  "id": "ter-1",
+  "dia": "terca",
+  "tema": "escuro",
+  "etiqueta": "ATENDIMENTO 24H",
+  "frase": "21h40. Cliente chamou. Quem respondeu?",
+  "arquivo": "ter-1-escuro.jpg"
+ },
+ {
+  "id": "ter-1",
+  "dia": "terca",
+  "tema": "claro",
+  "etiqueta": "ATENDIMENTO 24H",
+  "frase": "21h40. Cliente chamou. Quem respondeu?",
+  "arquivo": "ter-1-claro.jpg"
+ },
+ {
+  "id": "ter-2",
+  "dia": "terca",
+  "tema": "escuro",
+  "etiqueta": "ATENDIMENTO 24H",
+  "frase": "Seu WhatsApp atendendo sozinho enquanto você dorme.",
+  "arquivo": "ter-2-escuro.jpg"
+ },
+ {
+  "id": "ter-2",
+  "dia": "terca",
+  "tema": "claro",
+  "etiqueta": "ATENDIMENTO 24H",
+  "frase": "Seu WhatsApp atendendo sozinho enquanto você dorme.",
+  "arquivo": "ter-2-claro.jpg"
+ },
+ {
+  "id": "ter-3",
+  "dia": "terca",
+  "tema": "escuro",
+  "etiqueta": "ATENDIMENTO 24H",
+  "frase": "Resposta em segundos, até no domingo.",
+  "arquivo": "ter-3-escuro.jpg"
+ },
+ {
+  "id": "ter-3",
+  "dia": "terca",
+  "tema": "claro",
+  "etiqueta": "ATENDIMENTO 24H",
+  "frase": "Resposta em segundos, até no domingo.",
+  "arquivo": "ter-3-claro.jpg"
+ },
+ {
+  "id": "qua-1",
+  "dia": "quarta",
+  "tema": "escuro",
+  "etiqueta": "SEU TEMPO",
+  "frase": "Você virou secretário da própria empresa.",
+  "arquivo": "qua-1-escuro.jpg"
+ },
+ {
+  "id": "qua-1",
+  "dia": "quarta",
+  "tema": "claro",
+  "etiqueta": "SEU TEMPO",
+  "frase": "Você virou secretário da própria empresa.",
+  "arquivo": "qua-1-claro.jpg"
+ },
+ {
+  "id": "qua-2",
+  "dia": "quarta",
+  "tema": "escuro",
+  "etiqueta": "SEU TEMPO",
+  "frase": "As mesmas 5 perguntas. O dia inteiro.",
+  "arquivo": "qua-2-escuro.jpg"
+ },
+ {
+  "id": "qua-2",
+  "dia": "quarta",
+  "tema": "claro",
+  "etiqueta": "SEU TEMPO",
+  "frase": "As mesmas 5 perguntas. O dia inteiro.",
+  "arquivo": "qua-2-claro.jpg"
+ },
+ {
+  "id": "qua-3",
+  "dia": "quarta",
+  "tema": "escuro",
+  "etiqueta": "SEU TEMPO",
+  "frase": "Seu tempo vale mais que copiar e colar.",
+  "arquivo": "qua-3-escuro.jpg"
+ },
+ {
+  "id": "qua-3",
+  "dia": "quarta",
+  "tema": "claro",
+  "etiqueta": "SEU TEMPO",
+  "frase": "Seu tempo vale mais que copiar e colar.",
+  "arquivo": "qua-3-claro.jpg"
+ },
+ {
+  "id": "qui-1",
+  "dia": "quinta",
+  "tema": "escuro",
+  "etiqueta": "AGENDA ONLINE",
+  "frase": "Vai e vem de mensagem espanta cliente.",
+  "arquivo": "qui-1-escuro.jpg"
+ },
+ {
+  "id": "qui-1",
+  "dia": "quinta",
+  "tema": "claro",
+  "etiqueta": "AGENDA ONLINE",
+  "frase": "Vai e vem de mensagem espanta cliente.",
+  "arquivo": "qui-1-claro.jpg"
+ },
+ {
+  "id": "qui-2",
+  "dia": "quinta",
+  "tema": "escuro",
+  "etiqueta": "AGENDA ONLINE",
+  "frase": "Horário vago é dinheiro na mesa.",
+  "arquivo": "qui-2-escuro.jpg"
+ },
+ {
+  "id": "qui-2",
+  "dia": "quinta",
+  "tema": "claro",
+  "etiqueta": "AGENDA ONLINE",
+  "frase": "Horário vago é dinheiro na mesa.",
+  "arquivo": "qui-2-claro.jpg"
+ },
+ {
+  "id": "qui-3",
+  "dia": "quinta",
+  "tema": "escuro",
+  "etiqueta": "AGENDA ONLINE",
+  "frase": "Cliente esqueceu? A agenda lembra por você.",
+  "arquivo": "qui-3-escuro.jpg"
+ },
+ {
+  "id": "qui-3",
+  "dia": "quinta",
+  "tema": "claro",
+  "etiqueta": "AGENDA ONLINE",
+  "frase": "Cliente esqueceu? A agenda lembra por você.",
+  "arquivo": "qui-3-claro.jpg"
+ },
+ {
+  "id": "sex-1",
+  "dia": "sexta",
+  "tema": "escuro",
+  "etiqueta": "FIM DE SEMANA À VISTA",
+  "frase": "Quanto a semana custou no manual?",
+  "arquivo": "sex-1-escuro.jpg"
+ },
+ {
+  "id": "sex-1",
+  "dia": "sexta",
+  "tema": "claro",
+  "etiqueta": "FIM DE SEMANA À VISTA",
+  "frase": "Quanto a semana custou no manual?",
+  "arquivo": "sex-1-claro.jpg"
+ },
+ {
+  "id": "sex-2",
+  "dia": "sexta",
+  "tema": "escuro",
+  "etiqueta": "FIM DE SEMANA À VISTA",
+  "frase": "Esforço não escala. Sistema escala.",
+  "arquivo": "sex-2-escuro.jpg"
+ },
+ {
+  "id": "sex-2",
+  "dia": "sexta",
+  "tema": "claro",
+  "etiqueta": "FIM DE SEMANA À VISTA",
+  "frase": "Esforço não escala. Sistema escala.",
+  "arquivo": "sex-2-claro.jpg"
+ },
+ {
+  "id": "sex-3",
+  "dia": "sexta",
+  "tema": "escuro",
+  "etiqueta": "FIM DE SEMANA À VISTA",
+  "frase": "Mais uma semana apagando incêndio?",
+  "arquivo": "sex-3-escuro.jpg"
+ },
+ {
+  "id": "sex-3",
+  "dia": "sexta",
+  "tema": "claro",
+  "etiqueta": "FIM DE SEMANA À VISTA",
+  "frase": "Mais uma semana apagando incêndio?",
+  "arquivo": "sex-3-claro.jpg"
+ },
+ {
+  "id": "sab-1",
+  "dia": "sabado",
+  "tema": "escuro",
+  "etiqueta": "LOJA ONLINE",
+  "frase": "Sábado à noite. Pix caindo sozinho.",
+  "arquivo": "sab-1-escuro.jpg"
+ },
+ {
+  "id": "sab-1",
+  "dia": "sabado",
+  "tema": "claro",
+  "etiqueta": "LOJA ONLINE",
+  "frase": "Sábado à noite. Pix caindo sozinho.",
+  "arquivo": "sab-1-claro.jpg"
+ },
+ {
+  "id": "sab-2",
+  "dia": "sabado",
+  "tema": "escuro",
+  "etiqueta": "LOJA ONLINE",
+  "frase": "Sua loja aberta 24h, sem você no balcão.",
+  "arquivo": "sab-2-escuro.jpg"
+ },
+ {
+  "id": "sab-2",
+  "dia": "sabado",
+  "tema": "claro",
+  "etiqueta": "LOJA ONLINE",
+  "frase": "Sua loja aberta 24h, sem você no balcão.",
+  "arquivo": "sab-2-claro.jpg"
+ },
+ {
+  "id": "sab-3",
+  "dia": "sabado",
+  "tema": "escuro",
+  "etiqueta": "LOJA ONLINE",
+  "frase": "Cliente escolhe, paga e você nem viu.",
+  "arquivo": "sab-3-escuro.jpg"
+ },
+ {
+  "id": "sab-3",
+  "dia": "sabado",
+  "tema": "claro",
+  "etiqueta": "LOJA ONLINE",
+  "frase": "Cliente escolhe, paga e você nem viu.",
+  "arquivo": "sab-3-claro.jpg"
+ },
+ {
+  "id": "dom-1",
+  "dia": "domingo",
+  "tema": "escuro",
+  "etiqueta": "PLANEJE A SEMANA",
+  "frase": "Segunda vai ser igual à passada?",
+  "arquivo": "dom-1-escuro.jpg"
+ },
+ {
+  "id": "dom-1",
+  "dia": "domingo",
+  "tema": "claro",
+  "etiqueta": "PLANEJE A SEMANA",
+  "frase": "Segunda vai ser igual à passada?",
+  "arquivo": "dom-1-claro.jpg"
+ },
+ {
+  "id": "dom-2",
+  "dia": "domingo",
+  "tema": "escuro",
+  "etiqueta": "PLANEJE A SEMANA",
+  "frase": "Organize hoje. Respire a semana.",
+  "arquivo": "dom-2-escuro.jpg"
+ },
+ {
+  "id": "dom-2",
+  "dia": "domingo",
+  "tema": "claro",
+  "etiqueta": "PLANEJE A SEMANA",
+  "frase": "Organize hoje. Respire a semana.",
+  "arquivo": "dom-2-claro.jpg"
+ },
+ {
+  "id": "dom-3",
+  "dia": "domingo",
+  "tema": "escuro",
+  "etiqueta": "PLANEJE A SEMANA",
+  "frase": "Que gargalo você não quer repetir?",
+  "arquivo": "dom-3-escuro.jpg"
+ },
+ {
+  "id": "dom-3",
+  "dia": "domingo",
+  "tema": "claro",
+  "etiqueta": "PLANEJE A SEMANA",
+  "frase": "Que gargalo você não quer repetir?",
+  "arquivo": "dom-3-claro.jpg"
+ }
+]

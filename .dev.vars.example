@@ -1,0 +1,6 @@
+# Copie para .dev.vars para testar localmente (nunca suba este arquivo para o GitHub)
+MCP_SECRET=troque-por-um-codigo-longo-e-aleatorio
+BSKY_APP_PASSWORD=
+IG_USER_ID=
+IG_ACCESS_TOKEN=
+LINKEDIN_ACCESS_TOKEN=
