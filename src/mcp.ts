@@ -1,6 +1,7 @@
 import { Env, ToolError } from "./env";
 import { escolherArte, listarArtes } from "./artes";
 import { postarBluesky, postarInstagram, postarLinkedin, statusConexoes } from "./redes";
+import { lerMensagensInstagram, responderInstagram } from "./direct";
 
 const VERSAO_PROTOCOLO = "2025-06-18";
 
@@ -72,6 +73,30 @@ const FERRAMENTAS: Ferramenta[] = [
       required: ["texto"],
     },
     executar: async (a, env) => postarLinkedin(env, a.texto),
+  },
+  {
+    name: "ler_mensagens_instagram",
+    description:
+      "Lê as conversas do Direct do Instagram com atividade recente. Para cada conversa: cliente, cliente_id, se está aguardando resposta, se a janela de 24 h está aberta e as últimas mensagens (mais antiga primeiro).",
+    inputSchema: {
+      type: "object",
+      properties: { horas: { type: "number", description: "Janela de busca em horas (padrão 24)." } },
+    },
+    executar: async (a, env) => lerMensagensInstagram(env, a?.horas ?? 24),
+  },
+  {
+    name: "responder_instagram",
+    description:
+      "Responde um cliente no Direct do Instagram. Recusa sozinho se o cliente nunca escreveu ou se a janela de 24 h já fechou (regra da Meta).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        cliente_id: { type: "string", description: "cliente_id vindo de ler_mensagens_instagram." },
+        texto: { type: "string", description: "Mensagem para o cliente (até 1000 caracteres)." },
+      },
+      required: ["cliente_id", "texto"],
+    },
+    executar: async (a, env) => responderInstagram(env, a.cliente_id, a.texto),
   },
   {
     name: "status_conexoes",
