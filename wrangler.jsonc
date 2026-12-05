@@ -13,7 +13,7 @@
   // Guarda o token renovado do Instagram e a data da última renovação
   // Troque o id pelo id do namespace KV criado no painel (passo a passo no README)
   "kv_namespaces": [
-    { "binding": "KV", "id": "COLE_AQUI_O_ID_DO_KV" }
+    { "binding": "KV", "id": "0bcefb4770474a1e950331905793e6f8" }
   ],
 
   // Toda segunda às 06h17 (horário de Brasília = 09h17 UTC): renova o token do Instagram
