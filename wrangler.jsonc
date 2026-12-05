@@ -25,7 +25,7 @@
     "IG_GRAPH_HOST": "graph.facebook.com",
     "IG_API_VERSION": "v23.0",
     "BSKY_HANDLE": "devlucas77.bsky.social",
-    "LINKEDIN_TOKEN_CRIADO_EM": ""
+    "LINKEDIN_TOKEN_CRIADO_EM": "2026-12-05"
   },
 
   "observability": { "enabled": true }
