@@ -141,6 +141,10 @@ export async function postarInstagram(env: Env, legenda: string, imagemUrl: stri
 
 /** Renova o token longo do Instagram (vale 60 dias) e guarda no KV. */
 export async function renovarTokenInstagram(env: Env) {
+  // Token "EAA" (usuário do sistema, via Facebook) não expira e não usa esta renovação
+  if (env.IG_GRAPH_HOST !== "graph.instagram.com") {
+    return { renovado: false, motivo: "token de usuário do sistema: não expira" };
+  }
   const token = await tokenInstagram(env);
   const res = await fetch(
     `https://${env.IG_GRAPH_HOST}/refresh_access_token?grant_type=ig_refresh_token&access_token=${token}`,
@@ -198,7 +202,10 @@ export async function statusConexoes(env: Env) {
     bluesky: { configurado: Boolean(env.BSKY_APP_PASSWORD), conta: env.BSKY_HANDLE },
     instagram: {
       configurado: Boolean(env.IG_USER_ID && (env.IG_ACCESS_TOKEN || (await env.KV.get("ig_token")))),
-      token_renovado_em: igRenovado ?? "ainda não renovado automaticamente",
+      token_renovado_em:
+        env.IG_GRAPH_HOST !== "graph.instagram.com"
+          ? "não se aplica: token de usuário do sistema, não expira"
+          : (igRenovado ?? "ainda não renovado automaticamente"),
     },
     linkedin: {
       configurado: Boolean(env.LINKEDIN_ACCESS_TOKEN),
