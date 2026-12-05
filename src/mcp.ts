@@ -61,7 +61,7 @@ const FERRAMENTAS: Ferramenta[] = [
       },
       required: ["texto"],
     },
-    executar: async (a, env) => postarBluesky(env, a.texto, a.imagem_url, a.texto_alternativo),
+    executar: async (a, env, origem) => postarBluesky(env, a.texto, a.imagem_url, a.texto_alternativo, origem),
   },
   {
     name: "postar_linkedin",

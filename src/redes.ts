@@ -32,7 +32,20 @@ function facetasDeLinks(texto: string) {
   return facetas;
 }
 
-export async function postarBluesky(env: Env, texto: string, imagemUrl?: string, textoAlternativo?: string) {
+/** Baixa a imagem; se for uma arte do próprio Worker, lê direto da biblioteca (o Worker não pode chamar a si mesmo). */
+async function baixarImagem(env: Env, imagemUrl: string, origem: string): Promise<Response> {
+  const url = new URL(imagemUrl);
+  if (url.origin === origem) return env.ASSETS.fetch(new Request(url.toString()));
+  return fetch(url.toString());
+}
+
+export async function postarBluesky(
+  env: Env,
+  texto: string,
+  imagemUrl: string | undefined,
+  textoAlternativo: string | undefined,
+  origem: string,
+) {
   if (!env.BSKY_APP_PASSWORD) throw new ToolError("BSKY_APP_PASSWORD não configurado no Worker.");
   const grafemas = contarGrafemas(texto);
   if (grafemas > 300) throw new ToolError(`Texto com ${grafemas} caracteres; o Bluesky aceita no máximo 300.`);
@@ -55,7 +68,7 @@ export async function postarBluesky(env: Env, texto: string, imagemUrl?: string,
   if (facetas.length) registro.facets = facetas;
 
   if (imagemUrl) {
-    const img = await fetch(imagemUrl);
+    const img = await baixarImagem(env, imagemUrl, origem);
     if (!img.ok) throw new ToolError(`Não consegui baixar a imagem ${imagemUrl} (HTTP ${img.status}).`);
     const blobRes = await fetch("https://bsky.social/xrpc/com.atproto.repo.uploadBlob", {
       method: "POST",
