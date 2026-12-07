@@ -66,13 +66,17 @@ const FERRAMENTAS: Ferramenta[] = [
   },
   {
     name: "postar_linkedin",
-    description: "Publica um post de texto no perfil do LinkedIn do Lucas. Devolve o link do post.",
+    description: "Publica um post no perfil do LinkedIn do Lucas, com imagem opcional. Devolve o link do post.",
     inputSchema: {
       type: "object",
-      properties: { texto: { type: "string", description: "Texto do post (até 3000 caracteres)." } },
+      properties: {
+        texto: { type: "string", description: "Texto do post (até 3000 caracteres)." },
+        imagem_url: { type: "string", description: "Opcional: URL pública da imagem JPEG ou PNG (use a URL de gerar_arte)." },
+        texto_alternativo: { type: "string", description: "Opcional: descrição da imagem para acessibilidade." },
+      },
       required: ["texto"],
     },
-    executar: async (a, env) => postarLinkedin(env, a.texto),
+    executar: async (a, env, origem) => postarLinkedin(env, a.texto, a.imagem_url, a.texto_alternativo, origem),
   },
   {
     name: "ler_mensagens_instagram",

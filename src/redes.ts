@@ -158,7 +158,38 @@ export async function renovarTokenInstagram(env: Env) {
 
 /* ----------------------------------------------------------------- LinkedIn */
 
-export async function postarLinkedin(env: Env, texto: string) {
+/** Envia a imagem ao LinkedIn (registerUpload + PUT) e devolve o URN do asset para o post. */
+async function enviarImagemLinkedin(env: Env, auth: Record<string, string>, autor: string, imagemUrl: string, origem: string) {
+  const img = await baixarImagem(env, imagemUrl, origem);
+  if (!img.ok) throw new ToolError(`Não consegui baixar a imagem (${img.status}): ${imagemUrl}`);
+  const bytes = await img.arrayBuffer();
+
+  const regRes = await fetch("https://api.linkedin.com/v2/assets?action=registerUpload", {
+    method: "POST",
+    headers: { ...auth, "content-type": "application/json", "X-Restli-Protocol-Version": "2.0.0" },
+    body: JSON.stringify({
+      registerUploadRequest: {
+        recipes: ["urn:li:digitalmediaRecipe:feedshare-image"],
+        owner: autor,
+        serviceRelationships: [{ relationshipType: "OWNER", identifier: "urn:li:userGeneratedContent" }],
+      },
+    }),
+  });
+  const reg = await lerJson(regRes);
+  const uploadUrl = reg?.value?.uploadMechanism?.["com.linkedin.digitalmedia.uploadMechanism.MediaUploadHttpRequest"]?.uploadUrl;
+  const asset = reg?.value?.asset;
+  if (!regRes.ok || !uploadUrl || !asset) throw new ToolError(`LinkedIn recusou o envio da imagem: ${JSON.stringify(reg)}`);
+
+  const up = await fetch(uploadUrl, {
+    method: "PUT",
+    headers: { ...auth, "content-type": img.headers.get("content-type") ?? "image/jpeg" },
+    body: bytes,
+  });
+  if (!up.ok) throw new ToolError(`LinkedIn não aceitou a imagem (${up.status}): ${(await up.text()).slice(0, 300)}`);
+  return asset as string;
+}
+
+export async function postarLinkedin(env: Env, texto: string, imagemUrl?: string, textoAlternativo?: string, origem = "") {
   if (!env.LINKEDIN_ACCESS_TOKEN) throw new ToolError("LINKEDIN_ACCESS_TOKEN não configurado no Worker.");
   if (texto.length > 3000) throw new ToolError(`Texto com ${texto.length} caracteres; o LinkedIn aceita 3000.`);
   const auth = { authorization: `Bearer ${env.LINKEDIN_ACCESS_TOKEN}` };
@@ -171,6 +202,15 @@ export async function postarLinkedin(env: Env, texto: string) {
     autor = `urn:li:person:${eu.sub}`;
   }
 
+  const asset = imagemUrl ? await enviarImagemLinkedin(env, auth, autor, imagemUrl, origem) : null;
+  const conteudo = asset
+    ? {
+        shareCommentary: { text: texto },
+        shareMediaCategory: "IMAGE",
+        media: [{ status: "READY", media: asset, description: { text: (textoAlternativo ?? "").slice(0, 200) } }],
+      }
+    : { shareCommentary: { text: texto }, shareMediaCategory: "NONE" };
+
   const res = await fetch("https://api.linkedin.com/v2/ugcPosts", {
     method: "POST",
     headers: { ...auth, "content-type": "application/json", "X-Restli-Protocol-Version": "2.0.0" },
@@ -178,7 +218,7 @@ export async function postarLinkedin(env: Env, texto: string) {
       author: autor,
       lifecycleState: "PUBLISHED",
       specificContent: {
-        "com.linkedin.ugc.ShareContent": { shareCommentary: { text: texto }, shareMediaCategory: "NONE" },
+        "com.linkedin.ugc.ShareContent": conteudo,
       },
       visibility: { "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC" },
     }),
